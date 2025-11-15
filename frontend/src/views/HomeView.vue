@@ -1,55 +1,15 @@
 <script setup lang="ts">
-// import TheWelcome from '../components/TheWelcome.vue'
-
 import { ref } from 'vue';
 import { analysePage } from '@/api/analysis.ts';
 
 const url = ref('')
 
-const results = ref([
-  {
-    id: "title",
-    title: "Título da página vazio",
-    body: "O título da página não está presente, o que dificulta o entendimento para quem usa leitores de tela e outros aparelhos de acessibilidade.",
-    status: "critical"
-  },
-  {
-    id: "images",
-    title: "1 das 4 imagens não possuem texto alternativo",
-    body: "Algumas imagens presentes na página não contém o atributo alt (texto alternativo), impedindo que usuários de leitores de tela compreendam o seu conteúdo.",
-    status: "critical"
-  },
-  {
-    id: "inputs",
-    title: "3 dos 4 inputs não possuem label associado",
-    body: "Há campos de formulário (<input>) que não possuem um elemento <label> semanticamente associado, prejudicando a interação e o preenchimento para tecnologias assistivas.",
-    status: "critical"
-  },
-
-  {
-    id: "title",
-    title: "Título da página presente",
-    body: "O título da página está presente, o que facilita usuários que usam leitores de tela e outros aparelhos de acessibilidade.",
-    status: "ok"
-  },
-  {
-    id: "images",
-    title: "Todas as 10 imagens possuem texto alternativo",
-    body: "Todas as imagens possuem texto alternativo (alt), o que permite que usuários de leitores de tela entendam do que se trata a imagem.",
-    status: "ok"
-  },
-  {
-    id: "inputs",
-    title: "TOdos os inputs possuem label associado",
-    body: "Todos os inputs possuem um elemento <label> semanticamente associado, facilitando o preenchimento para tecnologias assistivas.",
-    status: "ok"
-  },
-])
+const results = ref([])
 
 const onSubmit = async () => {
   try {
     const response = await analysePage({ url: url.value })
-    results.value = response.result
+    results.value = response.results
   } catch (err) {
     //
     console.error(err)
@@ -61,29 +21,43 @@ const onSubmit = async () => {
   <main>
     <form @submit.prevent="onSubmit">
       <input v-model="url" type="text" />
-      <input type="submit" value="Analisar" />
-      <div>Resultado da análise</div>
-      <div class="results">
-        <div
-          v-for="result in results"
-          :key="result.id"
-          :class="`result result-${result.status}`"
-        >
-          <div class="result-title">{{ result.title }}</div>
-          <div class="result-body">{{ result.body }}</div>
-        </div>
-      </div>
+      <input class="button" type="submit" value="Analisar" />
     </form>
-    <!-- <TheWelcome /> -->
+    <div v-if="results.length">Resultado da análise</div>
+    <div v-else>Os resultados da análise vão aparecer aqui</div>
+    <div class="results">
+      <div
+        v-for="result in results"
+        :key="result.id"
+        :class="`result result-${result.status}`"
+      >
+        <div class="result-title">{{ result.title }}</div>
+        <div class="result-body">{{ result.body }}</div>
+      </div>
+    </div>
   </main>
 </template>
 
 <style scoped>
+ body {
+     font-family: arial;
+     font-size: 16px;
+ }
+
  input {
      padding: 5px 15px;
-     border-radius: 5px;
+     border-radius: 8px;
      border: 1px solid #000;
  }
+
+ .button {
+     color: white;
+     font-weight: bold;
+     background-color: #9D410F;
+     border: none;
+     font-size: 12px;
+ }
+
  .results {
      display: flex;
      flex-direction: column;
