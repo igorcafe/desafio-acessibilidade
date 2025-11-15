@@ -19,12 +19,12 @@ const onSubmit = async () => {
 
 <template>
   <main>
-    <form @submit.prevent="onSubmit">
+    <form class="form-analise" @submit.prevent="onSubmit">
       <input v-model="url" type="text" />
       <input class="button" type="submit" value="Analisar" />
     </form>
     <div v-if="results.length">Resultado da análise</div>
-    <div v-else>Os resultados da análise vão aparecer aqui</div>
+    <div v-else>Os resultados da análise vão aparecer abaixo</div>
     <div class="results">
       <div
         v-for="result in results"
@@ -44,10 +44,31 @@ const onSubmit = async () => {
      font-size: 16px;
  }
 
+ main {
+     width: 500px;
+     max-width: 100%;
+     margin: 0 auto;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 10px;
+ }
+
  input {
      padding: 5px 15px;
      border-radius: 8px;
-     border: 1px solid #000;
+     border: none;
+ }
+
+ input[type=text] {
+     /* background-color: #ccc3; */
+     border: 1px solid #ccc;
+     border-radius: 11px;
+ }
+
+ .form-analise {
+     display: flex;
+     gap: 15px;
  }
 
  .button {
@@ -56,13 +77,13 @@ const onSubmit = async () => {
      background-color: #9D410F;
      border: none;
      font-size: 12px;
+     cursor: pointer;
  }
 
  .results {
      display: flex;
      flex-direction: column;
      gap: 15px;
-     width: 400px;
  }
 
  .result {
