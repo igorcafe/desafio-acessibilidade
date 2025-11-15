@@ -33,6 +33,9 @@ const onSubmit = async () => {
       >
         <div class="result-title">{{ result.title }}</div>
         <div class="result-body">{{ result.body }}</div>
+
+        <br v-if="result.elements.length">
+        <div class="result-element" v-for="el in result.elements">Linha {{ el.startLine }}, coluna {{ el.startCol }}: {{ el.html }}</div>
       </div>
     </div>
   </main>
@@ -100,6 +103,12 @@ const onSubmit = async () => {
 
  .result-body {
      font-size: 12px;
+ }
+
+ .result-element {
+     padding: 5px 0;
+     font-family: monospace;
+     font-size: 11px;
  }
 
  .result-ok {
