@@ -29,8 +29,8 @@ const onSubmit = async () => {
       <input v-model="url" type="text" />
       <input class="button" type="submit" value="Analisar" />
     </form>
-    <div v-if="results.length">Resultado da análise</div>
-    <div v-else>Os resultados da análise vão aparecer abaixo</div>
+    <h2 v-if="results.length">Resultado da análise</h2>
+    <h2 v-else>Os resultados da análise vão aparecer abaixo</h2>
     <div class="results">
       <div
         v-for="result in results"
