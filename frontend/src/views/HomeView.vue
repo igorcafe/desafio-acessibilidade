@@ -11,8 +11,11 @@ const onSubmit = async () => {
     const response = await analysePage({ url: url.value })
     results.value = response.results
   } catch (err) {
-    //
     console.error(err)
+    const userMessage = err?.response?.data?.error?.user_message
+    if (userMessage) {
+      alert(userMessage)
+    }
   }
 }
 </script>

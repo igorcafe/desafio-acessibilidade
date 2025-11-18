@@ -12,9 +12,11 @@ type AnalysisResultResponse = {
     id: string;
     title: string;
     body: string;
-    ok: boolean;
-    data?: any;
+    status: "ok" | "critical";
   }[];
+  error?: {
+    user_message: string;
+  };
 };
 
 // O preflight não estava funcionando e tive que fazer essa gambiarrinha para o
@@ -36,15 +38,35 @@ server.addHook("onRequest", (request, reply, next) => {
 server.post("/api/analyse", async (request, reply) => {
   const payload = request.body as AnalysisRequest;
 
-  const response = await fetch(payload.url);
-  const html = await response.text();
-
-  const dom = new JSDOM(html, { includeNodeLocations: true });
-  const document = dom.window.document;
-
   const result: AnalysisResultResponse = {
     results: [],
   };
+
+  try {
+    new URL(payload?.url);
+  } catch (err) {
+    result.error = {
+      user_message: "A URL informada não é válida",
+    };
+    return reply.status(400).send(result);
+  }
+
+  let html: string;
+  try {
+    const response = await fetch(payload.url);
+    if (response.status >= 400) {
+      throw new Error("page not available");
+    }
+    html = await response.text();
+  } catch (err) {
+    result.error = {
+      user_message: "Ocorreu um erro ao consultar a URL informada",
+    };
+    return reply.status(500).send(result);
+  }
+
+  const dom = new JSDOM(html, { includeNodeLocations: true });
+  const document = dom.window.document;
 
   const titleEl = document.head.querySelector("title");
 
