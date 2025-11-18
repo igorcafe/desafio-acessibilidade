@@ -7,6 +7,7 @@ const url = ref('')
 const results = ref([])
 
 const onSubmit = async () => {
+  results.value = []
   try {
     const response = await analysePage({ url: url.value })
     results.value = response.results
