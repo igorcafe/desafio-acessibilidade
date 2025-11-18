@@ -29,7 +29,8 @@ const onSubmit = async () => {
       width="400px"
     />
     <form class="form-analise" @submit.prevent="onSubmit">
-      <input v-model="url" type="text" />
+      <label for="input-url">URL da página:</label>
+      <input id="input-url" v-model="url" type="text" placeholder="https://www.google.com" />
       <input class="button" type="submit" value="Analisar" />
     </form>
     <h2 v-if="results.length">Resultado da análise</h2>
@@ -57,7 +58,7 @@ const onSubmit = async () => {
  }
 
  main {
-     width: 500px;
+     width: 600px;
      max-width: 100%;
      margin: 0 auto;
      display: flex;
@@ -82,6 +83,7 @@ const onSubmit = async () => {
  .form-analise {
      display: flex;
      gap: 15px;
+     align-items: center;
  }
 
  .button {
