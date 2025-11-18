@@ -14,11 +14,9 @@ const onSubmit = async () => {
     const response = await analysePage({ url: url.value })
     results.value = response.results
   } catch (err) {
-    console.error(err)
-    const userMessage = err?.response?.data?.error?.user_message
-    if (userMessage) {
-      alert(userMessage)
-    }
+    const defaultMessage = 'Ocorreu um erro ao processar esta URL. Tente novamente mais tarde.'
+    const userMessage = err?.response?.data?.error?.user_message || defaultMessage
+    alert(userMessage)
   } finally {
     loading.value = false
   }
