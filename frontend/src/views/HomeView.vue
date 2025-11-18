@@ -49,7 +49,7 @@ const onSubmit = async () => {
 
 <style scoped>
  body {
-     font-family: arial;
+     font-family: sans-serif;
      font-size: 16px;
  }
 
@@ -67,6 +67,7 @@ const onSubmit = async () => {
      padding: 5px 15px;
      border-radius: 8px;
      border: none;
+     font-size: 16px;
  }
 
  input[type=text] {
@@ -85,7 +86,6 @@ const onSubmit = async () => {
      font-weight: bold;
      background-color: #9D410F;
      border: none;
-     font-size: 12px;
      cursor: pointer;
  }
 
@@ -104,17 +104,18 @@ const onSubmit = async () => {
 
  .result-title {
      font-weight: bold;
-     font-size: 14px;
+     font-size: 18px;
+     padding: 5px 0;
  }
 
  .result-body {
-     font-size: 12px;
+     font-size: 16px;
  }
 
  .result-element {
      padding: 5px 0;
      font-family: monospace;
-     font-size: 11px;
+     font-size: 14px;
  }
 
  .result-ok {
