@@ -134,8 +134,25 @@ server.post("/api/analyse", async (request, reply) => {
 
   const inputs = document.querySelectorAll("input");
   const inputsNoAlt = [];
+
   for (const input of inputs) {
     inputCount++;
+
+    const shouldHaveLabel = [
+      "text",
+      "email",
+      "number",
+      "tel",
+      "url",
+      "search",
+      "password",
+      "checkbox",
+      "radio",
+    ].includes(input.type);
+    if (!shouldHaveLabel) {
+      continue;
+    }
+
     if (!input.id || !document.querySelector(`label[for=${input.id}]`)) {
       inputsNoAlt.push(input);
       inputNoLabelCount++;
