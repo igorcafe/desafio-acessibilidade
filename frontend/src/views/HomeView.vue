@@ -22,8 +22,8 @@ const onSubmit = async () => {
     <h1>Teste de acessibilidade</h1>
     <img
       src="https://www.handtalk.me/br/wp-content/uploads/sites/8/2025/01/banner-hero-desktop.png"
-      alt="Menin a e Hugo do Hand Talk"
-      width="300px"
+      alt="Menina e Hugo do Hand Talk acenando"
+      width="400px"
     />
     <form class="form-analise" @submit.prevent="onSubmit">
       <input v-model="url" type="text" />
