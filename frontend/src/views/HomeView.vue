@@ -3,11 +3,13 @@ import { ref } from 'vue';
 import { analysePage } from '@/api/analysis.ts';
 
 const url = ref('')
+const loading = ref(false)
 
 const results = ref([])
 
 const onSubmit = async () => {
   results.value = []
+  loading.value = true
   try {
     const response = await analysePage({ url: url.value })
     results.value = response.results
@@ -17,6 +19,8 @@ const onSubmit = async () => {
     if (userMessage) {
       alert(userMessage)
     }
+  } finally {
+    loading.value = false
   }
 }
 </script>
@@ -32,7 +36,7 @@ const onSubmit = async () => {
     <form class="form-analise" @submit.prevent="onSubmit">
       <label for="input-url">URL da página:</label>
       <input id="input-url" v-model="url" type="text" placeholder="https://www.google.com" />
-      <input class="button" type="submit" value="Analisar" />
+      <input class="button" type="submit" :value="loading ? 'Analisando' : 'Analisar'" :disabled="loading" />
     </form>
     <h2 v-if="results.length">Resultado da análise</h2>
     <h2 v-else>Os resultados da análise vão aparecer abaixo</h2>
