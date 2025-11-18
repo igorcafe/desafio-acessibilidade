@@ -82,11 +82,11 @@ Para casos muito extremos, poderia também se beneficiar de ter um banco de escr
 
 ### Geral
 
-- [ ] Historico de commits limpo, atomico e semantico
+- [x] Historico de commits limpo, atomico e semantico
 - [x] Monorepo
-- [ ] Descrever quais melhorias faria com mais tempo
-- [ ] Descrever estrategia de deploy (servicos AWS, justificativa)
-- [ ] Descrever possiveis gargalos em alta escala (+ propostas para suportar a carga)
+- [x] Descrever quais melhorias faria com mais tempo
+- [x] Descrever estrategia de deploy (servicos AWS, justificativa)
+- [x] Descrever possiveis gargalos em alta escala (+ propostas para suportar a carga)
 - [ ] Diferencial: adicionar progresso em tempo real (Websockets ou SSE)
 - [ ] Diferencial: script de configuracao ou execucao
 - [x] Diferencial: ser executavel via docker compose
@@ -95,8 +95,8 @@ Para casos muito extremos, poderia também se beneficiar de ter um banco de escr
 ### Frontend
 
 - [x] Campo input de URL
-- [ ] Label para o input de URL
-- [ ] Tratar e mostrar erros do backend
+- [x] Label para o input de URL
+- [x] Tratar e mostrar erros do backend
 - [x] Botão "analisar"
 - [x] Consumir endpoint `/api/analyse`
 - [x] Exibir o resultado da análise
@@ -111,8 +111,8 @@ Para casos muito extremos, poderia também se beneficiar de ter um banco de escr
 ### Backend
 
 - [x] Endpoint analyse
-- [ ] Validar URL antes de processar
-- [ ] Retornar erros num formato padronizado para o frontend
+- [x] Validar URL antes de processar
+- [x] Retornar erros num formato padronizado para o frontend
 - [x] Verificar se título existe
 - [x] Verificar se imagens tem `alt`
 - [x] Verificar se os `input`s possuem `label`
