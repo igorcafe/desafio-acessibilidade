@@ -1,7 +1,9 @@
 import fastify from "fastify";
 import { JSDOM } from "jsdom";
 
-const server = fastify();
+const server = fastify({
+  logger: true,
+});
 
 type AnalysisRequest = {
   url: string;
